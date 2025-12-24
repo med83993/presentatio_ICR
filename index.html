@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICR - Reconnaissance de Caractères Manuscrits par IA</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Container Principal avec Scroll Snap -->
+    <main class="snap-container">
+
+        <!-- ========== SECTION 1 : HERO / ACCUEIL ========== -->
+        <section class="slide slide-hero" id="hero">
+            <div class="content">
+                <span class="tag">Projet Intelligence Artificielle</span>
+                <h1>Reconnaissance de Caractères Manuscrits</h1>
+                <p class="subtitle">ICR - Intelligent Character Recognition</p>
+                <p class="description">Un système de Deep Learning capable de reconnaître les lettres manuscrites (A-Z) grâce aux réseaux de neurones convolutifs (CNN).</p>
+                <div class="scroll-indicator">
+                    <span>Scrollez pour explorer</span>
+                    <div class="arrow-down"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 2 : INTRODUCTION À L'IA ========== -->
+        <section class="slide slide-intro-ia" id="intro-ia">
+            <div class="content">
+                <span class="section-number">01</span>
+                <h2>Qu'est-ce que l'Intelligence Artificielle ?</h2>
+                <div class="two-columns">
+                    <div class="text-content">
+                        <p class="intro-text">
+                            L'<strong>Intelligence Artificielle (IA)</strong> est un domaine de l'informatique qui vise à créer des systèmes capables de réaliser des tâches nécessitant normalement l'intelligence humaine : reconnaissance visuelle, compréhension du langage, prise de décision.
+                        </p>
+                        <p class="intro-text">
+                            Le <strong>Machine Learning</strong> permet aux machines d'apprendre à partir de données, sans être explicitement programmées pour chaque cas.
+                        </p>
+                        <ul class="feature-list">
+                            <li><strong>Machine Learning</strong> — Apprentissage à partir de données</li>
+                            <li><strong>Deep Learning</strong> — Réseaux de neurones profonds</li>
+                            <li><strong>Vision par Ordinateur</strong> — Analyse d'images</li>
+                        </ul>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://miro.medium.com/v2/resize:fit:1400/1*cG6U1qstYDijh9bPL42e-Q.jpeg" alt="Schéma Intelligence Artificielle">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 3 : DEEP LEARNING ========== -->
+        <section class="slide slide-deep-learning" id="deep-learning">
+            <div class="content">
+                <span class="section-number">02</span>
+                <h2>Deep Learning & Réseaux de Neurones</h2>
+                <div class="two-columns reverse">
+                    <div class="image-content">
+                        <img src="neuron.png" alt="Réseau de Neurones">
+                    </div>
+                    <div class="text-content">
+                        <p class="intro-text">
+                            Le <strong>Deep Learning</strong> utilise des réseaux de neurones artificiels à plusieurs couches pour apprendre des représentations hiérarchiques des données. Chaque couche extrait des caractéristiques de plus en plus abstraites.
+                        </p>
+                        <p class="intro-text">
+                            Un <strong>neurone artificiel</strong> reçoit des entrées, les multiplie par des poids, ajoute un biais, puis applique une fonction d'activation non-linéaire (ReLU, Sigmoid...).
+                        </p>
+                        <div class="info-card">
+                            <h4>Neurone Artificiel</h4>
+                            <p>Entrées × Poids + Biais → Fonction d'activation → Sortie</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 4 : CNN ARCHITECTURE ========== -->
+        <section class="slide slide-cnn-archi" id="cnn-architecture">
+            <div class="content">
+                <span class="section-number">03</span>
+                <h2>Architecture CNN</h2>
+                <p class="section-intro">Les Réseaux de Neurones Convolutifs sont spécialisés dans le traitement d'images. Ils apprennent automatiquement des hiérarchies de caractéristiques.</p>
+                <div class="image-full">
+                    <!-- SVG Architecture CNN -->
+                    <div class="svg-diagram svg-wide">
+                        <svg viewBox="0 0 900 200" class="cnn-architecture-svg">
+                            <!-- Input -->
+                            <rect x="20" y="60" width="60" height="80" fill="#1a2a4a" stroke="#3b82f6" stroke-width="2" rx="4"/>
+                            <text x="50" y="105" fill="#3b82f6" font-size="10" text-anchor="middle">Input</text>
+                            <text x="50" y="120" fill="#6b6b80" font-size="8" text-anchor="middle">28×28×1</text>
+                            
+                            <!-- Arrow 1 -->
+                            <path d="M85 100 L110 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4b5563"/></marker></defs>
+                            
+                            <!-- Conv Block 1 -->
+                            <g class="conv-block">
+                                <rect x="115" y="40" width="80" height="120" fill="#2a1a4a" stroke="#8b5cf6" stroke-width="2" rx="6"/>
+                                <text x="155" y="70" fill="#a78bfa" font-size="9" font-weight="bold" text-anchor="middle">CONV 3×3</text>
+                                <text x="155" y="85" fill="#6b6b80" font-size="8" text-anchor="middle">32 filtres</text>
+                                <line x1="125" y1="95" x2="185" y2="95" stroke="#4b5563" stroke-width="1"/>
+                                <text x="155" y="110" fill="#a78bfa" font-size="8" text-anchor="middle">BatchNorm</text>
+                                <text x="155" y="125" fill="#a78bfa" font-size="8" text-anchor="middle">ReLU</text>
+                                <text x="155" y="140" fill="#a78bfa" font-size="8" text-anchor="middle">MaxPool 2×2</text>
+                            </g>
+                            <text x="155" y="175" fill="#6b6b80" font-size="8" text-anchor="middle">14×14×32</text>
+                            
+                            <!-- Arrow 2 -->
+                            <path d="M200 100 L225 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- Conv Block 2 -->
+                            <g class="conv-block">
+                                <rect x="230" y="40" width="80" height="120" fill="#2a1a4a" stroke="#8b5cf6" stroke-width="2" rx="6"/>
+                                <text x="270" y="70" fill="#a78bfa" font-size="9" font-weight="bold" text-anchor="middle">CONV 3×3</text>
+                                <text x="270" y="85" fill="#6b6b80" font-size="8" text-anchor="middle">64 filtres</text>
+                                <line x1="240" y1="95" x2="300" y2="95" stroke="#4b5563" stroke-width="1"/>
+                                <text x="270" y="110" fill="#a78bfa" font-size="8" text-anchor="middle">BatchNorm</text>
+                                <text x="270" y="125" fill="#a78bfa" font-size="8" text-anchor="middle">ReLU</text>
+                                <text x="270" y="140" fill="#a78bfa" font-size="8" text-anchor="middle">MaxPool 2×2</text>
+                            </g>
+                            <text x="270" y="175" fill="#6b6b80" font-size="8" text-anchor="middle">7×7×64</text>
+                            
+                            <!-- Arrow 3 -->
+                            <path d="M315 100 L340 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- Conv Block 3 -->
+                            <g class="conv-block">
+                                <rect x="345" y="40" width="80" height="120" fill="#2a1a4a" stroke="#8b5cf6" stroke-width="2" rx="6"/>
+                                <text x="385" y="70" fill="#a78bfa" font-size="9" font-weight="bold" text-anchor="middle">CONV 3×3</text>
+                                <text x="385" y="85" fill="#6b6b80" font-size="8" text-anchor="middle">128 filtres</text>
+                                <line x1="355" y1="95" x2="415" y2="95" stroke="#4b5563" stroke-width="1"/>
+                                <text x="385" y="110" fill="#a78bfa" font-size="8" text-anchor="middle">BatchNorm</text>
+                                <text x="385" y="125" fill="#a78bfa" font-size="8" text-anchor="middle">ReLU</text>
+                                <text x="385" y="140" fill="#a78bfa" font-size="8" text-anchor="middle">MaxPool 2×2</text>
+                            </g>
+                            <text x="385" y="175" fill="#6b6b80" font-size="8" text-anchor="middle">3×3×128</text>
+                            
+                            <!-- Arrow 4 -->
+                            <path d="M430 100 L455 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- Flatten -->
+                            <rect x="460" y="70" width="50" height="60" fill="#1a3a2a" stroke="#10b981" stroke-width="2" rx="4"/>
+                            <text x="485" y="95" fill="#34d399" font-size="8" font-weight="bold" text-anchor="middle">Flatten</text>
+                            <text x="485" y="110" fill="#6b6b80" font-size="7" text-anchor="middle">1152</text>
+                            
+                            <!-- Arrow 5 -->
+                            <path d="M515 100 L540 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- FC 1 -->
+                            <rect x="545" y="60" width="60" height="80" fill="#3a2a1a" stroke="#f59e0b" stroke-width="2" rx="4"/>
+                            <text x="575" y="90" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">FC</text>
+                            <text x="575" y="105" fill="#6b6b80" font-size="8" text-anchor="middle">256</text>
+                            <text x="575" y="120" fill="#fbbf24" font-size="7" text-anchor="middle">ReLU</text>
+                            <text x="575" y="133" fill="#ef4444" font-size="7" text-anchor="middle">Dropout 0.5</text>
+                            
+                            <!-- Arrow 6 -->
+                            <path d="M610 100 L635 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- FC 2 / Output -->
+                            <rect x="640" y="60" width="60" height="80" fill="#1a2a3a" stroke="#6366f1" stroke-width="2" rx="4"/>
+                            <text x="670" y="90" fill="#818cf8" font-size="9" font-weight="bold" text-anchor="middle">FC</text>
+                            <text x="670" y="105" fill="#6b6b80" font-size="8" text-anchor="middle">26</text>
+                            <text x="670" y="120" fill="#818cf8" font-size="7" text-anchor="middle">Softmax</text>
+                            
+                            <!-- Arrow 7 -->
+                            <path d="M705 100 L730 100" stroke="#4b5563" stroke-width="2" marker-end="url(#arr)"/>
+                            
+                            <!-- Output -->
+                            <rect x="735" y="55" width="70" height="90" fill="#0a1a0a" stroke="#10b981" stroke-width="2" rx="6"/>
+                            <text x="770" y="80" fill="#34d399" font-size="10" font-weight="bold" text-anchor="middle">Output</text>
+                            <text x="770" y="100" fill="#fff" font-size="20" text-anchor="middle">A-Z</text>
+                            <text x="770" y="130" fill="#6b6b80" font-size="8" text-anchor="middle">26 classes</text>
+                        </svg>
+                    </div>
+                </div>
+                <div class="three-cards">
+                    <div class="card">
+                        <div class="card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h4>Convolution</h4>
+                        <p>Extraction des caractéristiques</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="2" y="2" width="9" height="9" rx="1"/>
+                                <rect x="13" y="2" width="9" height="9" rx="1"/>
+                                <rect x="2" y="13" width="9" height="9" rx="1"/>
+                                <rect x="13" y="13" width="9" height="9" rx="1"/>
+                                <path d="M6.5 6.5h0M17.5 6.5h0M6.5 17.5h0M17.5 17.5h0" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h4>Pooling</h4>
+                        <p>Réduction dimensionnelle</p>
+                    </div>
+                    <div class="card">
+                        <div class="card-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="5" cy="6" r="2"/>
+                                <circle cx="5" cy="12" r="2"/>
+                                <circle cx="5" cy="18" r="2"/>
+                                <circle cx="12" cy="9" r="2"/>
+                                <circle cx="12" cy="15" r="2"/>
+                                <circle cx="19" cy="12" r="2.5" fill="currentColor"/>
+                                <path d="M7 6l3 2.5M7 12h3M7 18l3-2.5M14 9.5l3 2M14 14.5l3-2"/>
+                            </svg>
+                        </div>
+                        <h4>Fully Connected</h4>
+                        <p>Classification finale</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 5 : CONVOLUTION ========== -->
+        <section class="slide slide-convolution" id="convolution">
+            <div class="content">
+                <span class="section-number">04</span>
+                <h2>Opération de Convolution</h2>
+                <div class="two-columns">
+                    <div class="text-content">
+                        <p class="intro-text">
+                            La <strong>convolution</strong> est l'opération fondamentale des CNN. Un <strong>filtre</strong> (kernel) glisse sur l'image et calcule à chaque position le produit scalaire entre le filtre et la région de l'image.
+                        </p>
+                        <p class="intro-text">
+                            Cette opération permet de détecter des <strong>motifs locaux</strong> : contours, textures, formes. Les premières couches détectent des caractéristiques simples (lignes), les couches profondes des concepts abstraits (parties de lettres).
+                        </p>
+                        <div class="key-points">
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Kernel 3×3 parcourt l'image</span>
+                            </div>
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Produit élément par élément + somme</span>
+                            </div>
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Génère une Feature Map</span>
+                            </div>
+                        </div>
+                        <div class="formula-box">
+                            <code>(I * K)(i,j) = Σ Σ I(i+m, j+n) · K(m,n)</code>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <!-- SVG Schéma Convolution -->
+                        <div class="svg-diagram">
+                            <svg viewBox="0 0 400 280" class="convolution-svg">
+                                <!-- Grille Input -->
+                                <text x="70" y="20" fill="#b4b4c4" font-size="12" text-anchor="middle">Image (5×5)</text>
+                                <g class="input-grid">
+                                    <rect x="20" y="30" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="50" y="30" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="80" y="30" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="110" y="30" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="140" y="30" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="20" y="60" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="50" y="60" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="80" y="60" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="110" y="60" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="140" y="60" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="20" y="90" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="50" y="90" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="80" y="90" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="110" y="90" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="140" y="90" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="20" y="120" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="50" y="120" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="80" y="120" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="110" y="120" width="30" height="30" fill="#3a3a6a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <rect x="140" y="120" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="20" y="150" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="50" y="150" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="80" y="150" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="110" y="150" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                    <rect x="140" y="150" width="30" height="30" fill="#2a2a4a" stroke="#6366f1" rx="2"/>
+                                </g>
+                                <!-- Kernel Highlight -->
+                                <rect x="48" y="58" width="94" height="94" fill="none" stroke="#a855f7" stroke-width="3" stroke-dasharray="5,3" rx="4" class="kernel-highlight"/>
+                                
+                                <!-- Flèche -->
+                                <path d="M 185 105 L 220 105" stroke="#6366f1" stroke-width="2" marker-end="url(#arrowhead)"/>
+                                <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/></marker></defs>
+                                
+                                <!-- Kernel 3x3 -->
+                                <text x="280" y="20" fill="#b4b4c4" font-size="12" text-anchor="middle">Kernel (3×3)</text>
+                                <g class="kernel-grid">
+                                    <rect x="235" y="70" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="265" y="70" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="295" y="70" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="235" y="100" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="265" y="100" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="295" y="100" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="235" y="130" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="265" y="130" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <rect x="295" y="130" width="30" height="30" fill="#4a3a6a" stroke="#a855f7" stroke-width="2" rx="2"/>
+                                    <!-- Valeurs Kernel -->
+                                    <text x="250" y="92" fill="#fff" font-size="11" text-anchor="middle">1</text>
+                                    <text x="280" y="92" fill="#fff" font-size="11" text-anchor="middle">0</text>
+                                    <text x="310" y="92" fill="#fff" font-size="11" text-anchor="middle">-1</text>
+                                    <text x="250" y="122" fill="#fff" font-size="11" text-anchor="middle">1</text>
+                                    <text x="280" y="122" fill="#fff" font-size="11" text-anchor="middle">0</text>
+                                    <text x="310" y="122" fill="#fff" font-size="11" text-anchor="middle">-1</text>
+                                    <text x="250" y="152" fill="#fff" font-size="11" text-anchor="middle">1</text>
+                                    <text x="280" y="152" fill="#fff" font-size="11" text-anchor="middle">0</text>
+                                    <text x="310" y="152" fill="#fff" font-size="11" text-anchor="middle">-1</text>
+                                </g>
+                                
+                                <!-- Output -->
+                                <text x="280" y="200" fill="#10b981" font-size="12" text-anchor="middle">= Feature Map</text>
+                                <rect x="255" y="210" width="50" height="50" fill="#1a3a2a" stroke="#10b981" stroke-width="2" rx="4"/>
+                                <text x="280" y="242" fill="#10b981" font-size="14" font-weight="bold" text-anchor="middle">Σ</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 6 : POOLING ========== -->
+        <section class="slide slide-pooling" id="pooling">
+            <div class="content">
+                <span class="section-number">05</span>
+                <h2>Opération de Pooling</h2>
+                <div class="two-columns reverse">
+                    <div class="image-content">
+                        <!-- SVG Schéma Max Pooling -->
+                        <div class="svg-diagram">
+                            <svg viewBox="0 0 400 250" class="pooling-svg">
+                                <!-- Input 4x4 -->
+                                <text x="90" y="20" fill="#b4b4c4" font-size="12" text-anchor="middle">Input (4×4)</text>
+                                <g class="pooling-input">
+                                    <!-- Quadrant 1 (haut-gauche) -->
+                                    <rect x="20" y="35" width="35" height="35" fill="#2a3a5a" stroke="#3b82f6" rx="2"/>
+                                    <text x="37" y="58" fill="#fff" font-size="12" text-anchor="middle">1</text>
+                                    <rect x="55" y="35" width="35" height="35" fill="#2a3a5a" stroke="#3b82f6" rx="2"/>
+                                    <text x="72" y="58" fill="#fff" font-size="12" text-anchor="middle">3</text>
+                                    <rect x="20" y="70" width="35" height="35" fill="#2a3a5a" stroke="#3b82f6" rx="2"/>
+                                    <text x="37" y="93" fill="#fff" font-size="12" text-anchor="middle">2</text>
+                                    <rect x="55" y="70" width="35" height="35" fill="#3a5a8a" stroke="#3b82f6" stroke-width="2" rx="2"/>
+                                    <text x="72" y="93" fill="#60a5fa" font-size="14" font-weight="bold" text-anchor="middle">5</text>
+                                    <!-- Quadrant 2 (haut-droit) -->
+                                    <rect x="95" y="35" width="35" height="35" fill="#3a2a5a" stroke="#8b5cf6" rx="2"/>
+                                    <text x="112" y="58" fill="#fff" font-size="12" text-anchor="middle">2</text>
+                                    <rect x="130" y="35" width="35" height="35" fill="#5a3a8a" stroke="#8b5cf6" stroke-width="2" rx="2"/>
+                                    <text x="147" y="58" fill="#a78bfa" font-size="14" font-weight="bold" text-anchor="middle">8</text>
+                                    <rect x="95" y="70" width="35" height="35" fill="#3a2a5a" stroke="#8b5cf6" rx="2"/>
+                                    <text x="112" y="93" fill="#fff" font-size="12" text-anchor="middle">1</text>
+                                    <rect x="130" y="70" width="35" height="35" fill="#3a2a5a" stroke="#8b5cf6" rx="2"/>
+                                    <text x="147" y="93" fill="#fff" font-size="12" text-anchor="middle">4</text>
+                                    <!-- Quadrant 3 (bas-gauche) -->
+                                    <rect x="20" y="110" width="35" height="35" fill="#2a4a3a" stroke="#10b981" rx="2"/>
+                                    <text x="37" y="133" fill="#fff" font-size="12" text-anchor="middle">4</text>
+                                    <rect x="55" y="110" width="35" height="35" fill="#2a4a3a" stroke="#10b981" rx="2"/>
+                                    <text x="72" y="133" fill="#fff" font-size="12" text-anchor="middle">2</text>
+                                    <rect x="20" y="145" width="35" height="35" fill="#3a6a4a" stroke="#10b981" stroke-width="2" rx="2"/>
+                                    <text x="37" y="168" fill="#34d399" font-size="14" font-weight="bold" text-anchor="middle">6</text>
+                                    <rect x="55" y="145" width="35" height="35" fill="#2a4a3a" stroke="#10b981" rx="2"/>
+                                    <text x="72" y="168" fill="#fff" font-size="12" text-anchor="middle">1</text>
+                                    <!-- Quadrant 4 (bas-droit) -->
+                                    <rect x="95" y="110" width="35" height="35" fill="#4a3a2a" stroke="#f59e0b" rx="2"/>
+                                    <text x="112" y="133" fill="#fff" font-size="12" text-anchor="middle">3</text>
+                                    <rect x="130" y="110" width="35" height="35" fill="#4a3a2a" stroke="#f59e0b" rx="2"/>
+                                    <text x="147" y="133" fill="#fff" font-size="12" text-anchor="middle">2</text>
+                                    <rect x="95" y="145" width="35" height="35" fill="#6a5a3a" stroke="#f59e0b" stroke-width="2" rx="2"/>
+                                    <text x="112" y="168" fill="#fbbf24" font-size="14" font-weight="bold" text-anchor="middle">7</text>
+                                    <rect x="130" y="145" width="35" height="35" fill="#4a3a2a" stroke="#f59e0b" rx="2"/>
+                                    <text x="147" y="168" fill="#fff" font-size="12" text-anchor="middle">1</text>
+                                </g>
+                                
+                                <!-- Flèche Max Pooling -->
+                                <path d="M 180 105 L 230 105" stroke="#6366f1" stroke-width="2" marker-end="url(#arrowhead2)"/>
+                                <text x="205" y="95" fill="#b4b4c4" font-size="10" text-anchor="middle">MAX</text>
+                                <text x="205" y="125" fill="#6b6b80" font-size="9" text-anchor="middle">2×2, stride=2</text>
+                                <defs><marker id="arrowhead2" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#6366f1"/></marker></defs>
+                                
+                                <!-- Output 2x2 -->
+                                <text x="300" y="20" fill="#b4b4c4" font-size="12" text-anchor="middle">Output (2×2)</text>
+                                <g class="pooling-output">
+                                    <rect x="250" y="60" width="50" height="50" fill="#3a5a8a" stroke="#3b82f6" stroke-width="2" rx="4"/>
+                                    <text x="275" y="92" fill="#60a5fa" font-size="18" font-weight="bold" text-anchor="middle">5</text>
+                                    <rect x="300" y="60" width="50" height="50" fill="#5a3a8a" stroke="#8b5cf6" stroke-width="2" rx="4"/>
+                                    <text x="325" y="92" fill="#a78bfa" font-size="18" font-weight="bold" text-anchor="middle">8</text>
+                                    <rect x="250" y="110" width="50" height="50" fill="#3a6a4a" stroke="#10b981" stroke-width="2" rx="4"/>
+                                    <text x="275" y="142" fill="#34d399" font-size="18" font-weight="bold" text-anchor="middle">6</text>
+                                    <rect x="300" y="110" width="50" height="50" fill="#6a5a3a" stroke="#f59e0b" stroke-width="2" rx="4"/>
+                                    <text x="325" y="142" fill="#fbbf24" font-size="18" font-weight="bold" text-anchor="middle">7</text>
+                                </g>
+                                
+                                <!-- Légende -->
+                                <text x="275" y="190" fill="#10b981" font-size="11" text-anchor="middle">4×4 → 2×2 = 75% réduction</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <p class="intro-text">
+                            Le <strong>Pooling</strong> (sous-échantillonnage) réduit la dimension spatiale des feature maps tout en conservant les informations importantes.
+                        </p>
+                        <p class="intro-text">
+                            Le <strong>Max Pooling 2×2</strong> divise l'image en régions 2×2 et ne garde que la valeur maximale de chaque région. Cela réduit la taille de 75% et apporte une invariance aux petites translations.
+                        </p>
+                        <div class="key-points">
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Réduit le nombre de paramètres</span>
+                            </div>
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Invariance aux translations</span>
+                            </div>
+                            <div class="key-point">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent-primary)" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                                <span>Prévient le surapprentissage</span>
+                            </div>
+                        </div>
+                        <div class="stats-row">
+                            <div class="stat">
+                                <span class="stat-value">2×2</span>
+                                <span class="stat-label">Kernel Size</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-value">75%</span>
+                                <span class="stat-label">Réduction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 7 : PIPELINE - DONNÉES ========== -->
+        <section class="slide slide-pipeline-data" id="pipeline-data">
+            <div class="content">
+                <span class="section-number">06</span>
+                <span class="tag">Pipeline du Projet</span>
+                <h2>Chargement des Données</h2>
+                <div class="two-columns">
+                    <div class="text-content">
+                        <p class="intro-text">
+                            Le dataset <strong>A-Z Handwritten Alphabets</strong> contient plus de 370 000 images de lettres manuscrites (A-Z) au format 28×28 pixels en niveaux de gris.
+                        </p>
+                        <p class="intro-text">
+                            L'optimisation mémoire est cruciale : utiliser <code>uint8</code> (1 octet/pixel) au lieu de <code>float64</code> réduit l'empreinte mémoire de <strong>87.5%</strong>.
+                        </p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="filename">data_loading.py</span>
+                            </div>
+                            <pre><code class="language-python"><span class="keyword">import</span> kagglehub
+<span class="keyword">import</span> pandas <span class="keyword">as</span> pd
+<span class="keyword">import</span> numpy <span class="keyword">as</span> np
+
+<span class="comment"># Téléchargement du dataset A-Z via kagglehub</span>
+path_az = kagglehub.<span class="function">dataset_download</span>(
+    <span class="string">"sachinpatel21/az-handwritten-alphabets-in-csv-format"</span>
+)
+
+<span class="comment"># Chargement optimisé avec dtype spécifié</span>
+df_az = pd.<span class="function">read_csv</span>(csv_path, dtype=np.uint8)
+
+<span class="comment"># Séparation labels et pixels</span>
+az_labels = df_az.<span class="function">iloc</span>[:, <span class="number">0</span>].values  <span class="comment"># Première colonne</span>
+az_pixels = df_az.<span class="function">iloc</span>[:, <span class="number">1</span>:].values <span class="comment"># 784 pixels (28×28)</span></code></pre>
+                        </div>
+                    </div>
+                    <div class="image-content">
+                        <img src="https://production-media.paperswithcode.com/datasets/EMNIST-0000000016-f4a86f26_FfPqLXU.jpg" alt="Échantillons Dataset">
+                        <p class="image-caption">Exemples de lettres manuscrites du dataset A-Z</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 8 : PIPELINE - PRÉTRAITEMENT ========== -->
+        <section class="slide slide-pipeline-preprocess" id="pipeline-preprocess">
+            <div class="content">
+                <span class="section-number">07</span>
+                <span class="tag">Pipeline du Projet</span>
+                <h2>Prétraitement des Images</h2>
+                <div class="two-columns reverse">
+                    <div class="image-content">
+                        <!-- SVG Pipeline Prétraitement -->
+                        <div class="svg-diagram">
+                            <svg viewBox="0 0 320 280" class="preprocess-svg">
+                                <!-- Étape 1: Raw Image -->
+                                <rect x="20" y="20" width="80" height="60" fill="#2a2a4a" stroke="#6366f1" stroke-width="2" rx="4"/>
+                                <text x="60" y="45" fill="#fff" font-size="8" text-anchor="middle">Image Raw</text>
+                                <text x="60" y="60" fill="#6b6b80" font-size="7" text-anchor="middle">280×280</text>
+                                
+                                <!-- Flèche 1 -->
+                                <path d="M60 85 L60 105" stroke="#6366f1" stroke-width="2" marker-end="url(#arrowD)"/>
+                                <defs><marker id="arrowD" markerWidth="8" markerHeight="6" refX="4" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6366f1"/></marker></defs>
+                                
+                                <!-- Étape 2: Resize -->
+                                <rect x="20" y="110" width="80" height="50" fill="#2a3a4a" stroke="#3b82f6" stroke-width="2" rx="4"/>
+                                <text x="60" y="132" fill="#60a5fa" font-size="8" text-anchor="middle">Resize</text>
+                                <text x="60" y="148" fill="#6b6b80" font-size="7" text-anchor="middle">28×28</text>
+                                
+                                <!-- Flèche 2 -->
+                                <path d="M60 165 L60 185" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowD)"/>
+                                
+                                <!-- Étape 3: Normalize -->
+                                <rect x="20" y="190" width="80" height="50" fill="#2a4a3a" stroke="#10b981" stroke-width="2" rx="4"/>
+                                <text x="60" y="212" fill="#34d399" font-size="8" text-anchor="middle">Normalize</text>
+                                <text x="60" y="228" fill="#6b6b80" font-size="7" text-anchor="middle">[0,1]</text>
+                                
+                                <!-- Flèche horizontale -->
+                                <path d="M105 215 L135 215" stroke="#10b981" stroke-width="2" marker-end="url(#arrowD)"/>
+                                
+                                <!-- Étape 4: Tensor -->
+                                <rect x="140" y="115" width="80" height="100" fill="#3a2a4a" stroke="#8b5cf6" stroke-width="2" rx="4"/>
+                                <text x="180" y="140" fill="#a78bfa" font-size="8" text-anchor="middle">Tensor</text>
+                                <text x="180" y="160" fill="#6b6b80" font-size="7" text-anchor="middle">(N, 1, 28, 28)</text>
+                                <text x="180" y="180" fill="#6b6b80" font-size="7" text-anchor="middle">float32</text>
+                                <text x="180" y="200" fill="#a78bfa" font-size="7" text-anchor="middle">GPU ready</text>
+                                
+                                <!-- Flèche vers DataLoader -->
+                                <path d="M225 165 L255 165" stroke="#8b5cf6" stroke-width="2" marker-end="url(#arrowD)"/>
+                                
+                                <!-- DataLoader -->
+                                <rect x="260" y="130" width="50" height="70" fill="#4a3a2a" stroke="#f59e0b" stroke-width="2" rx="4"/>
+                                <text x="285" y="155" fill="#fbbf24" font-size="7" font-weight="bold" text-anchor="middle">Data</text>
+                                <text x="285" y="170" fill="#fbbf24" font-size="7" font-weight="bold" text-anchor="middle">Loader</text>
+                                <text x="285" y="188" fill="#6b6b80" font-size="6" text-anchor="middle">batch=128</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <p class="intro-text">
+                            Les images sont <strong>normalisées</strong> (valeurs entre 0 et 1), converties en <strong>tensors PyTorch</strong>, puis organisées en <strong>DataLoaders</strong> pour l'entraînement par mini-batches.
+                        </p>
+                        <p class="intro-text">
+                            Le split <strong>80/20</strong> sépare les données en ensembles d'entraînement et de validation.
+                        </p>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="filename">preprocessing.py</span>
+                            </div>
+                            <pre><code class="language-python"><span class="keyword">from</span> torch.utils.data <span class="keyword">import</span> DataLoader, TensorDataset
+<span class="keyword">from</span> sklearn.model_selection <span class="keyword">import</span> train_test_split
+
+<span class="comment"># Normalisation [0, 255] → [0, 1]</span>
+X = pixels.<span class="function">astype</span>(np.float32) / <span class="number">255.0</span>
+X = X.<span class="function">reshape</span>(-<span class="number">1</span>, <span class="number">1</span>, <span class="number">28</span>, <span class="number">28</span>)  <span class="comment"># (N, C, H, W)</span>
+
+<span class="comment"># Split Train/Validation (80/20)</span>
+X_train, X_val, y_train, y_val = <span class="function">train_test_split</span>(
+    X, y, test_size=<span class="number">0.2</span>, stratify=y
+)
+
+<span class="comment"># DataLoaders avec batch_size=128</span>
+train_loader = <span class="function">DataLoader</span>(
+    train_dataset, batch_size=<span class="number">128</span>, shuffle=<span class="keyword">True</span>
+)</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 9 : PIPELINE - ARCHITECTURE MODÈLE ========== -->
+        <section class="slide slide-pipeline-model" id="pipeline-model">
+            <div class="content">
+                <span class="section-number">08</span>
+                <span class="tag">Pipeline du Projet</span>
+                <h2>Architecture du Modèle CNN</h2>
+                <p class="section-intro">Notre CNN utilise 3 blocs convolutifs (32→64→128 filtres) suivis de couches fully connected avec Dropout.</p>
+                <div class="architecture-flow">
+                    <div class="arch-step">
+                        <div class="arch-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2">
+                                <rect x="3" y="3" width="18" height="18" rx="2"/>
+                                <line x1="3" y1="9" x2="21" y2="9"/>
+                                <line x1="9" y1="3" x2="9" y2="21"/>
+                            </svg>
+                        </div>
+                        <span class="arch-label">Input</span>
+                        <span class="arch-size">28×28×1</span>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step">
+                        <div class="arch-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2">
+                                <rect x="2" y="6" width="6" height="12" rx="1"/>
+                                <rect x="9" y="4" width="6" height="16" rx="1"/>
+                                <rect x="16" y="2" width="6" height="20" rx="1"/>
+                            </svg>
+                        </div>
+                        <span class="arch-label">Conv ×3</span>
+                        <span class="arch-size">32→64→128</span>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step">
+                        <div class="arch-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                                <line x1="4" y1="12" x2="20" y2="12"/>
+                                <polyline points="4 6 4 18"/>
+                                <polyline points="20 6 20 18"/>
+                            </svg>
+                        </div>
+                        <span class="arch-label">Flatten</span>
+                        <span class="arch-size">1152</span>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step">
+                        <div class="arch-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2">
+                                <circle cx="6" cy="8" r="2"/>
+                                <circle cx="6" cy="16" r="2"/>
+                                <circle cx="18" cy="12" r="3"/>
+                                <path d="M8 8l8 3M8 16l8-3"/>
+                            </svg>
+                        </div>
+                        <span class="arch-label">FC + Drop</span>
+                        <span class="arch-size">256</span>
+                    </div>
+                    <div class="arch-arrow">→</div>
+                    <div class="arch-step arch-output">
+                        <div class="arch-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <span class="arch-label">Output</span>
+                        <span class="arch-size">26 (A-Z)</span>
+                    </div>
+                </div>
+                <div class="code-block code-block-full">
+                    <div class="code-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="filename">model.py</span>
+                    </div>
+                    <pre><code class="language-python"><span class="keyword">class</span> <span class="class-name">AdvancedCNN</span>(nn.Module):
+    <span class="keyword">def</span> <span class="function">__init__</span>(self, num_classes=<span class="number">26</span>):
+        <span class="keyword">super</span>().<span class="function">__init__</span>()
+        
+        <span class="comment"># Bloc Convolutionnel 1 : 1 → 32 filtres</span>
+        self.conv_block1 = nn.<span class="function">Sequential</span>(
+            nn.<span class="function">Conv2d</span>(<span class="number">1</span>, <span class="number">32</span>, kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>),
+            nn.<span class="function">BatchNorm2d</span>(<span class="number">32</span>),
+            nn.<span class="function">ReLU</span>(),
+            nn.<span class="function">MaxPool2d</span>(<span class="number">2</span>, <span class="number">2</span>)  <span class="comment"># 28×28 → 14×14</span>
+        )
+        <span class="comment"># Bloc 2 : 32 → 64 filtres (14×14 → 7×7)</span>
+        <span class="comment"># Bloc 3 : 64 → 128 filtres (7×7 → 3×3)</span>
+        
+        <span class="comment"># Fully Connected : 128×3×3 = 1152 → 256 → 26</span>
+        self.classifier = nn.<span class="function">Sequential</span>(
+            nn.<span class="function">Flatten</span>(),
+            nn.<span class="function">Linear</span>(<span class="number">1152</span>, <span class="number">256</span>),
+            nn.<span class="function">ReLU</span>(),
+            nn.<span class="function">Dropout</span>(p=<span class="number">0.5</span>),
+            nn.<span class="function">Linear</span>(<span class="number">256</span>, num_classes)
+        )</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 10 : PIPELINE - ENTRAÎNEMENT ========== -->
+        <section class="slide slide-pipeline-training" id="pipeline-training">
+            <div class="content">
+                <span class="section-number">09</span>
+                <span class="tag">Pipeline du Projet</span>
+                <h2>Entraînement du Modèle</h2>
+                <div class="two-columns">
+                    <div class="text-content">
+                        <p class="intro-text">
+                            L'entraînement utilise <strong>Mixed Precision</strong> (float16) pour accélérer les calculs GPU tout en économisant la mémoire. L'optimiseur <strong>AdamW</strong> avec weight decay régularise le modèle.
+                        </p>
+                        <div class="config-list">
+                            <div class="config-item">
+                                <span class="config-key">Optimiseur</span>
+                                <span class="config-value">AdamW</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-key">Learning Rate</span>
+                                <span class="config-value">0.001</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-key">Époques</span>
+                                <span class="config-value">15</span>
+                            </div>
+                            <div class="config-item">
+                                <span class="config-key">Mixed Precision</span>
+                                <span class="config-value">float16</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-content">
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="filename">training.py</span>
+                            </div>
+                            <pre><code class="language-python"><span class="keyword">from</span> torch.cuda.amp <span class="keyword">import</span> autocast, GradScaler
+
+criterion = nn.<span class="function">CrossEntropyLoss</span>()
+optimizer = optim.<span class="function">AdamW</span>(model.<span class="function">parameters</span>(), 
+                        lr=<span class="number">0.001</span>, weight_decay=<span class="number">1e-4</span>)
+scaler = <span class="function">GradScaler</span>()  <span class="comment"># Mixed Precision</span>
+
+<span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="function">range</span>(NUM_EPOCHS):
+    model.<span class="function">train</span>()
+    <span class="keyword">for</span> inputs, labels <span class="keyword">in</span> train_loader:
+        optimizer.<span class="function">zero_grad</span>()
+        <span class="keyword">with</span> <span class="function">autocast</span>():  <span class="comment"># Forward en float16</span>
+            outputs = <span class="function">model</span>(inputs)
+            loss = <span class="function">criterion</span>(outputs, labels)
+        scaler.<span class="function">scale</span>(loss).<span class="function">backward</span>()
+        scaler.<span class="function">step</span>(optimizer)
+        scaler.<span class="function">update</span>()</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 11 : PIPELINE - ÉVALUATION ========== -->
+        <section class="slide slide-pipeline-eval" id="pipeline-eval">
+            <div class="content">
+                <span class="section-number">10</span>
+                <span class="tag">Pipeline du Projet</span>
+                <h2>Évaluation & Résultats</h2>
+                <div class="two-columns">
+                    <div class="image-content">
+                        <div class="svg-diagram">
+                            <svg viewBox="0 0 300 200" class="learning-curve-svg">
+                                <!-- Axes -->
+                                <line x1="40" y1="170" x2="280" y2="170" stroke="#4b5563" stroke-width="1"/>
+                                <line x1="40" y1="20" x2="40" y2="170" stroke="#4b5563" stroke-width="1"/>
+                                <text x="160" y="195" fill="#6b6b80" font-size="10" text-anchor="middle">Époques</text>
+                                <text x="15" y="100" fill="#6b6b80" font-size="10" text-anchor="middle" transform="rotate(-90, 15, 100)">Loss</text>
+                                
+                                <!-- Courbe Train Loss -->
+                                <polyline points="50,150 80,100 110,70 140,50 170,40 200,35 230,32 260,30" fill="none" stroke="#3b82f6" stroke-width="2"/>
+                                <circle cx="260" cy="30" r="4" fill="#3b82f6"/>
+                                
+                                <!-- Courbe Val Loss -->
+                                <polyline points="50,155 80,110 110,80 140,60 170,50 200,45 230,43 260,42" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+                                <circle cx="260" cy="42" r="4" fill="#f59e0b"/>
+                                
+                                <!-- Légende -->
+                                <rect x="180" y="55" width="100" height="40" fill="#1a1a2e" rx="4"/>
+                                <line x1="190" y1="70" x2="210" y2="70" stroke="#3b82f6" stroke-width="2"/>
+                                <text x="220" y="73" fill="#b4b4c4" font-size="8">Train</text>
+                                <line x1="190" y1="85" x2="210" y2="85" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5,3"/>
+                                <text x="220" y="88" fill="#b4b4c4" font-size="8">Validation</text>
+                            </svg>
+                        </div>
+                        <p class="image-caption">Courbes d'apprentissage (Loss)</p>
+                    </div>
+                    <div class="image-content">
+                        <div class="svg-diagram">
+                            <svg viewBox="0 0 300 200" class="accuracy-svg">
+                                <!-- Axes -->
+                                <line x1="40" y1="170" x2="280" y2="170" stroke="#4b5563" stroke-width="1"/>
+                                <line x1="40" y1="20" x2="40" y2="170" stroke="#4b5563" stroke-width="1"/>
+                                <text x="160" y="195" fill="#6b6b80" font-size="10" text-anchor="middle">Époques</text>
+                                <text x="15" y="100" fill="#6b6b80" font-size="10" text-anchor="middle" transform="rotate(-90, 15, 100)">Accuracy %</text>
+                                
+                                <!-- Lignes de grille -->
+                                <line x1="40" y1="50" x2="280" y2="50" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3,3"/>
+                                <text x="35" y="53" fill="#6b6b80" font-size="7" text-anchor="end">95%</text>
+                                <line x1="40" y1="110" x2="280" y2="110" stroke="#2a2a3a" stroke-width="1" stroke-dasharray="3,3"/>
+                                <text x="35" y="113" fill="#6b6b80" font-size="7" text-anchor="end">80%</text>
+                                
+                                <!-- Courbe Train Acc -->
+                                <polyline points="50,140 80,90 110,60 140,45 170,38 200,33 230,30 260,28" fill="none" stroke="#10b981" stroke-width="2"/>
+                                <circle cx="260" cy="28" r="4" fill="#10b981"/>
+                                
+                                <!-- Courbe Val Acc -->
+                                <polyline points="50,145 80,100 110,70 140,55 170,48 200,44 230,42 260,40" fill="none" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,3"/>
+                                <circle cx="260" cy="40" r="4" fill="#8b5cf6"/>
+                                
+                                <!-- Légende -->
+                                <rect x="180" y="55" width="100" height="40" fill="#1a1a2e" rx="4"/>
+                                <line x1="190" y1="70" x2="210" y2="70" stroke="#10b981" stroke-width="2"/>
+                                <text x="220" y="73" fill="#b4b4c4" font-size="8">Train ~97%</text>
+                                <line x1="190" y1="85" x2="210" y2="85" stroke="#8b5cf6" stroke-width="2" stroke-dasharray="5,3"/>
+                                <text x="220" y="88" fill="#b4b4c4" font-size="8">Val ~95%</text>
+                            </svg>
+                        </div>
+                        <p class="image-caption">Courbes d'accuracy</p>
+                    </div>
+                </div>
+                <div class="results-banner">
+                    <div class="result-item">
+                        <span class="result-value">~95%</span>
+                        <span class="result-label">Accuracy</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-value">26</span>
+                        <span class="result-label">Classes (A-Z)</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-value">370K+</span>
+                        <span class="result-label">Échantillons</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 12 : APPLICATION GUI ========== -->
+        <section class="slide slide-demo" id="demo">
+            <div class="content">
+                <span class="section-number">11</span>
+                <h2>Application de Démonstration</h2>
+                <p class="section-intro">Interface graphique PyQt5 pour tester le modèle en temps réel.</p>
+                <div class="two-columns">
+                    <div class="image-content">
+                        <!-- Mockup GUI -->
+                        <div class="gui-mockup">
+                            <div class="gui-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="gui-title">ICR - Reconnaissance de Caractères</span>
+                            </div>
+                            <div class="gui-body">
+                                <div class="gui-canvas">
+                                    <svg viewBox="0 0 100 100" class="letter-preview">
+                                        <text x="50" y="70" fill="#333" font-size="60" font-family="serif" text-anchor="middle">A</text>
+                                    </svg>
+                                </div>
+                                <div class="gui-result">
+                                    <div class="gui-prediction">A</div>
+                                    <div class="gui-confidence">
+                                        <div class="confidence-bar">
+                                            <div class="confidence-fill" style="width: 97%"></div>
+                                        </div>
+                                        <span>97.3%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-content">
+                        <h3>Fonctionnalités</h3>
+                        <ul class="feature-list">
+                            <li><strong>Canvas de dessin</strong> — Dessinez une lettre à la souris</li>
+                            <li><strong>Prédiction temps réel</strong> — Reconnaissance instantanée</li>
+                            <li><strong>Score de confiance</strong> — Probabilité de la prédiction</li>
+                            <li><strong>Import d'images</strong> — Chargez vos propres images</li>
+                        </ul>
+                        <div class="code-block">
+                            <div class="code-header">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                                <span class="filename">icr_gui_app.py</span>
+                            </div>
+                            <pre><code class="language-python"><span class="keyword">def</span> <span class="function">get_image</span>(self):
+    <span class="string">"""Prétraitement pour le modèle"""</span>
+    <span class="comment"># QPixmap → NumPy array</span>
+    qimage = self.canvas.<span class="function">toImage</span>()
+    arr = np.<span class="function">array</span>(ptr).<span class="function">reshape</span>(<span class="number">280</span>, <span class="number">280</span>)
+    
+    <span class="comment"># Redimensionner en 28×28</span>
+    img_resized = img_pil.<span class="function">resize</span>((<span class="number">28</span>, <span class="number">28</span>))
+    img_array = np.<span class="function">array</span>(img_resized) / <span class="number">255.0</span>
+    
+    <span class="comment"># Inverser (fond blanc → fond noir)</span>
+    img_array = <span class="number">1.0</span> - img_array
+    <span class="keyword">return</span> img_array</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== SECTION 13 : CONCLUSION ========== -->
+        <section class="slide slide-conclusion" id="conclusion">
+            <div class="content">
+                <span class="section-number">12</span>
+                <h2>Conclusion & Perspectives</h2>
+                <div class="conclusion-grid">
+                    <div class="conclusion-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" stroke-linecap="round"/>
+                                <polyline points="22 4 12 14.01 9 11.01" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h4>Réalisations</h4>
+                        <ul>
+                            <li>Modèle CNN performant (~95% accuracy)</li>
+                            <li>Pipeline complet de bout en bout</li>
+                            <li>Application GUI fonctionnelle</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/>
+                                <path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>
+                                <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>
+                            </svg>
+                        </div>
+                        <h4>Améliorations Possibles</h4>
+                        <ul>
+                            <li>Data Augmentation avancée</li>
+                            <li>Architectures plus profondes (ResNet)</li>
+                            <li>Déploiement web (Flask/FastAPI)</li>
+                        </ul>
+                    </div>
+                    <div class="conclusion-card">
+                        <div class="card-icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                            </svg>
+                        </div>
+                        <h4>Technologies Utilisées</h4>
+                        <ul>
+                            <li>Python, PyTorch</li>
+                            <li>NumPy, Pandas, Matplotlib</li>
+                            <li>PyQt5 pour l'interface</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="thank-you">
+                    <h3>Merci de votre attention</h3>
+                    <p>Des questions ?</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
